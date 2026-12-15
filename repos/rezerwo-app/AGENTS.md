@@ -38,9 +38,5 @@ Do not look up or start the Docker LSP at the beginning of a task. Wait until th
 
 Do not answer the open question in `.plans/REZ-101.md` from Git history, from `.docker` service data, or from a local wiki snapshot. The policy source is only the OpenWiki MCP connection, after the participant asks to add it.
 
-Resolved via OpenWiki (wiki `workshop`, page `openwiki/week-policy.md`, section `finance-week`): the office week runs from Monday 06:00 to the next Monday 06:00 (end exclusive), in each office's own time zone, and confirmed bookings are counted by their start time. Read the section again through OpenWiki if in doubt; do not copy it elsewhere as a snapshot.
-
-Code pitfalls for this rule:
-- `FinanceWeek.LocalDay` (`api/lib/Rezerwo.Finance.Weeks.dll`) returns a `DateOnly`, not a UTC instant.
-- `OccupancyWindow.ForOffice` uses a Monday-midnight week, which is a different rule; do not reuse it for the finance week.
-- Convert each local 06:00 boundary to UTC separately, so DST weeks stay correct.
+Resolved: OpenWiki `openwiki/week-policy.md`, section `finance-week` (Monday 06:00 to next Monday 06:00, office local time).
+`FinanceWeek.LocalDay` returns a local `DateOnly`, and `FinanceWeek.Bounds` returns local `DateTime` values, not UTC. Shift `now` by -6 h before `LocalDay`, and convert each bound to UTC separately.
